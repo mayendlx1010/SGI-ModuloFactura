@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "pedido": {
+      "title": "Pedido",
+      "description": "Representa un pedido registrado en el sistema con su información para reportes e inventario",
+      "type": "object",
+      "properties": {
+        "cliente": {
+          "type": "string",
+          "description": "Nombre completo del cliente"
+        },
+        "producto": {
+          "type": "string",
+          "description": "Nombre del producto solicitado"
+        },
+        "cantidad": {
+          "type": "integer",
+          "description": "Cantidad de productos solicitados"
+        },
+        "estado": {
+          "type": "string",
+          "enum": ["pendiente", "entregado"],
+          "description": "Estado del pedido"
+        },
+        "fecha": {
+          "type": "string",
+          "format": "date",
+          "description": "Fecha del pedido (AAAA-MM-DD)"
+        },
+        "precioUnitario": {
+          "type": "number",
+          "description": "Precio unitario del producto"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Subtotal neto (antes de IGV)"
+        },
+        "igv": {
+          "type": "number",
+          "description": "IGV (18% en Perú)"
+        },
+        "total": {
+          "type": "number",
+          "description": "Monto total del pedido incluyendo IGV"
+        },
+        "facturaNro": {
+          "type": "string",
+          "description": "Número de factura electrónica de la SUNAT (ej. F001-0012)"
+        }
+      },
+      "required": ["cliente", "producto", "cantidad", "estado", "fecha", "precioUnitario", "subtotal", "igv", "total", "facturaNro"]
+    }
+  },
+  "firestore": {
+    "/pedidos/{pedidoId}": {
+      "schema": "pedido",
+      "description": "Colección de pedidos del sistema TechSol"
+    }
+  }
+}

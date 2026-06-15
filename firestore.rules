@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Pedidos Collection Rules (No advanced auth required for this prototype)
+    match /pedidos/{pedidoId} {
+      allow read, write: if true;
+    }
+  }
+}

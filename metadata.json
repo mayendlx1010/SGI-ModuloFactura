@@ -1,0 +1,6 @@
+{
+  "name": "Reportes TechSol",
+  "description": "Prototipo interactivo del módulo de reportes para TechSol con consultas a Firestore, análisis de inventario, facturación SUNAT y exportación a formatos digitales.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
